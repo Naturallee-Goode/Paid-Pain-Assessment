@@ -16,7 +16,6 @@ export function getBodyMapSubmission(state) {
 
 export function buildEmailParams(data) {
   return {
-    to_email: 'goode@naturalleegoode.com',
     from_name: data.fullName || 'Unknown',
     from_email: data.email || 'Not provided',
     phone: data.phone || 'Not provided',
