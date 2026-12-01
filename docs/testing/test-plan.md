@@ -1,38 +1,47 @@
-# Testing Plan — Baseline
+# Pain Assessment test plan
 
-## Scope & Objectives
-Verify the current room-filtering logic before adding new functionality.
+Check that clients can complete the intake, describe pain on the body map, and reach the right booking page. Use synthetic data for every submission.
 
-## Test Environment Setup
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+## Setup and automated checks
+
+Use Node.js 24 and run these commands from the repository root.
+
+```sh
+npm ci
+npm run lint:html
+npm run test:body-map
+npx playwright install chromium
+npm run test:browser
+npm run test:intake
 ```
 
-## Run Instructions
-```bash
-pytest -q
-```
+| Command | Expected result |
+| --- | --- |
+| `npm run lint:html` | The intake and both scanner pages pass HTML validation. |
+| `npm run test:body-map` | Unit and DOM checks pass for selection, search, reset, and submission fields. |
+| `npm run test:browser` | Chromium checks pass for body-map interactions, keyboard controls, and different screen widths. |
+| `npm run test:intake` | The confirmation matches the body-area, muscle, and side fields sent to the EmailJS mock. |
 
-## Test Case Inventory
-| ID | Behavior / Requirement | Type | Test | Expected Result |
-|---|---|---|---|---|
-| T-01 | Filter rooms by building and minimum capacity | Automated | `test_filter_by_building_and_capacity` | Library search with minimum capacity 4 returns only `LIB-204` |
-| T-02 | Filter rooms by required feature | Automated | `test_filter_by_feature` | Requesting `display` returns only `LIB-204` |
-| T-03 | Accept minimum-capacity boundary value | Automated | `test_capacity_boundary_one_is_valid` | `min_capacity=1` returns all 4 current rooms |
-| T-04 | Reject invalid minimum capacity | Automated | `test_invalid_capacity_rejected` | `min_capacity=0` raises `ValueError` |
-| T-05 | Store and retrieve floor information | Automated | `test_room_includes_floor` | `LIB-204` has floor value `2` |
-| T-06 | Preserve search behavior when floor is not specified | Automated | `test_filter_no_floor` | Library rooms meeting minimum capacity 3 are returned without requiring a floor |
-| T-07 | Filter rooms by numeric floor | Automated | `test_filter_by_floor` | `floor=2` returns only `LIB-204` |
-| T-08 | Support named/string floor values | Automated | `test_filter_by_floor_string` | `floor="Main"` returns only `LOBBY` |
-| T-09 | Support room records without floor information | Automated | `test_room_without_floor_is_supported` | Room formatting succeeds and does not display a `Floor` value |
+Both browser suites start a local server. Run `test:intake` separately from the [CI workflow](../../.github/workflows/static-site-ci.yml).
 
-## Manual Test Cases
-None required for the baseline command-line example.
+## Manual checks
 
-## Pass/Fail Criteria
-All automated tests pass before a new change is merged.
+Use the local preview for layout and keyboard checks. Open the site over HTTP and wait for the 3D model to load. See the [development guide](../development-guide/Development.md).
 
-## Limitations
-No browser UI, persistence, authentication, deployment, or accessibility testing exists yet.
+| Check | Steps | Expected result |
+| --- | --- | --- |
+| Desktop and phone | Complete an area-only intake on desktop and a detailed intake on a phone. | Controls remain readable and usable. The page fits the screen without horizontal scrolling. |
+| Keyboard | Tab through the form. Select an area, use muscle search, and clear the selection without a mouse. | Focus stays visible. The controls work with the keyboard. |
+| Body map | Select an area without a muscle or side. In advanced view, select a muscle, then change areas. Rotate the model and select Clear Selection. | Muscle results match the current area. Changing areas clears the previous muscle and side. Clear Selection resets the map and camera and preserves other answers. |
+| Required fields | Try to submit with a required field blank. Repeat with consent unchecked. | The form remains open and prompts for the missing field or consent. |
+| Submission and retry | In a test environment, block requests to `api.emailjs.com` in browser DevTools. Submit the form, unblock requests, and retry. | The form shows an error and keeps the answers. A successful retry shows the confirmation with the correct selections. |
+| Live email | Send one synthetic intake from the deployed form. Check the intended inbox with its owner. | The message arrives. Its intake details match the confirmation. |
+| Booking | Submit once per consultation option. Open each calendar and check the event name and duration. | Quick Pain Check opens the 15-minute event. Movement & Relief opens the 30-minute event. Full Wellness Assessment opens the 60-minute event. |
+
+## Evidence and results
+
+- [Body-map layout and search](pbi-92-advanced-search-layout.md) and [model-load failure checks](issue-82.md)
+- [Intake submission and confirmation](issue-86.md)
+- [Earlier Calendly screenshots](evidence/pbi-107) and [deployment update](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/issues/40)
+
+Record the commit, date, device, browser, and result for each check. A check passes when it meets the expected result. Link a screenshot or log for failures and mark any skipped checks.
