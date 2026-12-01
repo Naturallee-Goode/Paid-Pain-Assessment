@@ -208,7 +208,17 @@ The submitted intake is sent to the wellness provider by email.
 
 ## Scheduling a Consultation
 
-Use the calendar on the confirmation screen to select an available date and time. After booking, you should receive a confirmation containing the session details.
+Use the calendar on the confirmation screen to schedule the consultation type selected in the intake form.
+
+1. Choose an available date from the calendar.
+2. Choose one of the available appointment times displayed for that date.
+3. Follow the scheduling prompts to enter your details and confirm the appointment.
+
+Available dates and times may differ from those shown in the example below.
+
+![Consultation calendar with an available date and appointment times](user-guide-photos/Scheduling.png)
+
+After booking, you should receive a confirmation containing the session details.
 
 ## Clearing or Restarting the Form
 
