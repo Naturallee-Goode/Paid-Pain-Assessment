@@ -76,7 +76,7 @@ Body-area, side, muscle, trigger, routine-note, and product-support selections a
 
 Enter your full name, email address, and phone number. Make sure the information is correct so the wellness provider can contact you.
 
-![Blank contact-information fields](ContactInformation.png)
+![Blank contact-information fields](user-guide-photos/ContactInformation.png)
 
 ### 2. Interactive Body Map
 
@@ -89,7 +89,7 @@ The body map begins in simple view.
 
 The possible-issues information is educational and is not a diagnosis.
 
-![Body-area selection controls](AreaSelection.png)
+![Body-area selection controls](user-guide-photos/AreaSelection.png)
 
 #### Provider-Assisted Muscle Selection
 
@@ -101,7 +101,7 @@ Select **Return to simple view** to close the advanced view. Returning to simple
 
 To use provider-assisted muscle selection, first choose a body area. Then search for a specific muscle or select one on the model.
 
-![Advanced muscle-selection view](Advanced.png)
+![Advanced muscle-selection view](user-guide-photos/Advanced.png)
 
 ### 3. Pain Details
 
@@ -115,7 +115,7 @@ You may select more than one description, such as **Tight / Stiff**, **Sore / Ac
 
 Pain Level (0-10) is an interactive slider to select your pain level. Moving the slider to the left indicates lower pain and moving the slider to the right indicates a higher pain level.
 
-![Pain-details fields and pain-level slider](PainDetails.png)
+![Pain-details fields and pain-level slider](user-guide-photos/PainDetails.png)
 
 ### 4. Triggers and Daily Factors
 
@@ -125,7 +125,7 @@ Multiple triggers may be selected.
 
 Select the optional notes field and enter any relevant information about your work, activity level, or daily routine.
 
-![Triggers and optional daily-routine notes](Triggers.png)
+![Triggers and optional daily-routine notes](user-guide-photos/Triggers.png)
 
 ### 5. Wellness Goal
 
@@ -137,7 +137,7 @@ Select one or more areas where you would like support:
 - Recovering from daily activity or workouts
 - Supporting long-term comfort and mobility
 
-![Wellness-goal options](WellnessGoal.png)
+![Wellness-goal options](user-guide-photos/WellnessGoal.png)
 
 ### 6. Consultation Preference
 
@@ -153,13 +153,13 @@ Your selection determines which scheduling calendar appears after submission.
 
 Indicate whether you are interested in learning about plant-based pain-support products.
 
-![Product-support interest options](ProductSupport.png)
+![Product-support interest options](user-guide-photos/ProductSupport.png)
 
 ### 8. Consent and Disclaimer
 
 Read and accept the required wellness disclaimer before submitting the form.
 
-![Required consent and wellness disclaimer](Disclaimer.png)
+![Required consent and wellness disclaimer](user-guide-photos/Disclaimer.png)
 
 ## Optional Movement Scans
 
@@ -204,7 +204,7 @@ After submission, the confirmation screen displays:
 
 The submitted intake is sent to the wellness provider by email.
 
-![Submission confirmation screen](Confirmation.png)
+![Submission confirmation screen](user-guide-photos/Confirmation.png)
 
 ## Scheduling a Consultation
 
