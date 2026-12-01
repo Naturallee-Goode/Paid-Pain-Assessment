@@ -18,6 +18,7 @@
 | Action | Owner | Due | Completion evidence |
 | --- | --- | --- | --- |
 | We’ll verify the production flow after Mia reconnects the mailbox to EmailJS. | Griffen Bon | After the mailbox is reconnected | A dated synthetic intake reaches the intended inbox, and the 30- and 60-minute booking choices open the intended events. [#170](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/issues/170) |
+| We’ll verify the QR code after the final site deployment. | Lily Oswald | After the final deployment | A dated phone scan opens the final production assessment URL. [QR verification](../../../docs/qr-code-generation.md) |
 | We’ll make the BigCommerce build repeatable and document how to roll back an update. | Jay Roy | Before the next production update | A maintainer can generate and preview the same single-file build from the repository and locate the rollback steps. [#162](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/issues/162) |
 | We’ll check the submission artifacts together before tagging the final commit. | Girwan Dhakal | Before creating the submission tag | The test plan, presentation PDF, demo, and Project snapshots are linked from the submission record. [#168](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/issues/168) |
 
