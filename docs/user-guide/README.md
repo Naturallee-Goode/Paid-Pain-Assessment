@@ -218,7 +218,9 @@ Available dates and times may differ from those shown in the example below.
 
 ![Consultation calendar with an available date and appointment times](user-guide-photos/Scheduling.png)
 
-After booking, you should receive a confirmation containing the session details.
+After booking, you should receive a confirmation containing the session details. Review the consultation type, date, time, and time zone to make sure the appointment is correct. You should also receive a calendar invitation at the email address entered during scheduling.
+
+![Scheduled consultation confirmation with appointment details](user-guide-photos/SchedulingConfirmation.png)
 
 ## Clearing or Restarting the Form
 
