@@ -210,6 +210,12 @@ The submitted intake is sent to the wellness provider by email.
 
 Use the calendar on the confirmation screen to schedule the consultation type selected in the intake form.
 
+The available appointment options are:
+
+- **Goode Wellness Discovery Call** — a 15-minute one-on-one meeting through Microsoft Teams
+- **Goode Relief Session** — a 30-minute one-on-one, in-person meeting
+- **Goode Wellness Consultation** — a 60-minute one-on-one, in-person meeting
+
 1. Choose an available date from the calendar.
 2. Choose one of the available appointment times displayed for that date.
 3. Follow the scheduling prompts to enter your details and confirm the appointment.
