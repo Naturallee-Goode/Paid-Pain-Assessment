@@ -1,4 +1,5 @@
 # Sections
 - [Costs](costs.md)
-- [Deployment guides](Deployment.docx)
+- [Site Deployment](BigCommerce.md)
+- [Misc. Deployment guides](Deployment.docx)
 - [Deployment information](Deployment.md)
