@@ -32,7 +32,7 @@ Because it is fully static, deployment is simple: put the files on any web serve
   - Free tier: 200 emails/month, 2 email templates
   - Personal tier ($15/month): 1,000 emails/month
   - Professional tier ($35/month): 5,000 emails/month
-- **Requires account:** Yes — see EmailJS Setup below
+- **Requires account:** Yes — see EmailJS Setup
 - **Requires API keys:** Yes — 3 values needed (publicKey, serviceId, templateId)
 
 ### MediaPipe — Webcam Body Scanners
@@ -118,7 +118,7 @@ see [Deployment.docx](Deployment.docx)
 
 ## Deploying to a Live Environment
 
-see [Deployment.docx](Deployment.docx)
+see [BigCommerce.md](BigCommerce.md)
 
 ---
 
