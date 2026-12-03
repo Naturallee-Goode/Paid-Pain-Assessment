@@ -1,1 +1,4 @@
-MAKE SURE THIS LINKS TO ALL OTHER FILES
+# Sections
+- [Costs](costs.md)
+- [Deployment guides](Deployment.docx)
+- [Deployment information](Deployment.md)
