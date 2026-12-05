@@ -50,7 +50,7 @@ No. Clients must complete booking in Calendly.
 - Movement & Relief Session — 30 minutes.
 - Full Wellness Assessment — 60 minutes.
 
-Confirm the sponsor's Calendly links in [script.js](../../src/script.js).
+Confirm the sponsor's Calendly links in the [BigCommerce build configuration](../../scripts/build-bigcommerce.mjs).
 
 ## What are the upper- and lower-body scans?
 
