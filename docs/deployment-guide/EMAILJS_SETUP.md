@@ -1,5 +1,7 @@
 # EmailJS Setup Guide
 
+For the current BigCommerce handoff, the generated HTML contains EmailJS placeholders. Fill approved identifiers in a local deployment copy only, after building, and do not commit that copy. The email recipient must be fixed in the EmailJS template. Do not add a browser-controlled `to_email` parameter. The older `script.js` editing steps below do not update the generated BigCommerce file.
+
 This guide explains how to set up EmailJS so form submissions from your website are sent directly to your email.
 
 ## Overview

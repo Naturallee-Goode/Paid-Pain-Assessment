@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Paid Pain Assessment is a static HTML, CSS, and JavaScript application. It includes a client intake form, an interactive 3D body map, and upper- and lower-body scanner pages. EmailJS handles form email delivery, and Calendly provides booking after submission. The site runs in a browser without a build step; npm is used for development checks.
+Paid Pain Assessment is a static HTML, CSS, and JavaScript application. It includes a client intake form, an interactive 3D body map, and upper- and lower-body scanner pages. EmailJS handles form email delivery, and Calendly provides booking after submission. The modular source runs directly for development; the single-file BigCommerce handoff uses `npm run build:bigcommerce`.
 
 ## Local Setup
 
@@ -31,6 +31,7 @@ Open `http://localhost:8080/` to view the intake form. Stop the server with Ctrl
 - `course/` — iteration planning and review records.
 - `.github/` — issue templates and CI workflow.
 - `package.json` — npm commands and development dependencies.
+- `scripts/build-bigcommerce.mjs` — bundles the main form into `dist/pain-assessment-bigcommerce.html` for the BigCommerce raw HTML editor.
 
 The main page is `src/index.html`; its form behavior is in `src/script.js`, and the 3D viewer is in `src/viewer.js`. The scanner pages are `src/upperbodyscan.html` and `src/lowerbodyscan.html`.
 
@@ -77,7 +78,7 @@ The intake page loads `script.js` for form behavior and `body-map-app.mjs` for t
 
 `script.js` validates and collects the form answers, then reads the final body-map selection from `body-map-store.mjs`. `form-submission.mjs` turns that selection into area, muscle, and side fields and builds the EmailJS template parameters. The side and muscle may be unspecified; the form must not invent them. An EmailJS success opens the confirmation summary and Calendly widget; a failed send leaves the intake visible with an error. The confirmation and email data should agree for the same submission. The [intake browser check](../../tests/intake-submission-browser.cjs) uses a mocked EmailJS response and synthetic data.
 
-EmailJS IDs and the consultation-to-Calendly event mapping are currently in `src/script.js`. The three Calendly URLs are test-account links from [PR #113](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/pull/113), so confirm sponsor-owned destinations before a production handoff. The actual email layout also depends on the active EmailJS template. Account ownership, hosting, and deployment are tracked separately in [issue #137](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/issues/137) and the [handoff FAQ](../faq/README.md); do not infer them from client-side code.
+The modular preview defaults are in `src/app-config.mjs`; the BigCommerce build replaces that module with its deployment configuration in `scripts/build-bigcommerce.mjs`. The generated form offers three sponsor-provided booking destinations for 15-, 30-, and 60-minute sessions. The actual email layout and fixed recipient depend on the active EmailJS template. The browser payload must not choose the recipient. See the [BigCommerce guide](../deployment-guide/BigCommerce.md) for the build and handoff steps.
 
 ### Other pages
 
@@ -96,14 +97,14 @@ The table groups major changes present on `main` at commit `3a42d0f` on November
 | Carried selected body details into confirmation and email data, routed consultation choices to separate Calendly test events, and changed the submit loading animation. | [#116](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/pull/116), [#124](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/pull/124), [#113](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/pull/113), [#106](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/pull/106). |
 | Added automated HTML, JavaScript, body-map, and browser checks to the static-site workflow. | [#11](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/pull/11), [#12](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/pull/12), [#64](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/pull/64); see `.github/workflows/static-site-ci.yml`. |
 
-This table describes integrated code, not every proposal or documentation PR. For example, the content review in [PR #105](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/pull/105), extra integrated-flow tests in [PR #126](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/pull/126), and intake-formatting fix in [PR #128](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/pull/128) were still outside `main` at this review. Recheck their status before treating them as delivered.
+This table describes the earlier integrated code snapshot, not every later proposal or documentation PR. The intake-formatting fix in [PR #128](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/pull/128) has since reached `main` and is included in the BigCommerce build. The extra integrated-flow tests in [PR #126](https://github.com/Naturallee-Goode/Paid-Pain-Assessment/pull/126) remain separate.
 
 ## How to Extend the Application
 
 - **Change a body area:** Update its label in `body-areas.js` while keeping the ID stable. If adding or retiring an area, also review `muscle-area-assignments.mjs`, `body-area-focus.mjs`, educational content, and the mapping/browser tests. Use a reviewed area decision; the anatomy review records the current boundaries.
 - **Change muscle search or highlighting:** Start with `area-muscle-search.mjs` or `viewer.js`, respectively. Preserve the store's area and muscle IDs, side-specific records, original materials, and the area-only fallback while the model loads.
 - **Change intake or email fields:** Update the form in `index.html`, collection and validation in `script.js`, and the payload in `form-submission.mjs`. Check the confirmation summary, EmailJS template variables, and synthetic submission tests together.
-- **Change appointment links:** Update the three consultation URLs in `script.js` after the sponsor confirms the corresponding event types. Verify each choice opens the intended duration without sending a real intake email during automated tests.
+- **Change appointment links:** Update the source defaults in `src/app-config.mjs` for the modular preview and the deployment values in `scripts/build-bigcommerce.mjs` for BigCommerce. Verify each available choice opens the intended duration.
 - **Change scanner behavior:** Work in the relevant scanner HTML page and check camera permission, joint-angle feedback, and repetition counting on an HTTPS or localhost origin.
 
 Run the focused tests and the full browser check after behavior changes. CI validates HTML, JavaScript syntax, body-map tests, browser behavior, and required assets on PRs and pushes to `main`; `npm run test:intake` adds a separate mocked submission check. The live deployment and external-service accounts require their own owner-approved verification.

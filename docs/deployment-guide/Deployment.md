@@ -1,3 +1,7 @@
+# Legacy multi-file deployment notes
+
+For the current single-file BigCommerce handoff, use [BigCommerce.md](BigCommerce.md). The instructions below describe the older static-host layout and do not build the pasteable page.
+
 # Deployment Documentation - Paid Pain Assessment by Noah Bradley
 
 ## Project Overview
@@ -200,7 +204,6 @@ Use this checklist when setting up a new deployment:
 | GitHub Pages | Generous free tier | High traffic or custom build pipelines |
 
 ---
- 
 ## Troubleshooting
  
 **3D body map shows a black screen or never finishes loading**\
@@ -220,4 +223,3 @@ The local server (`npx serve .`) is not running. Both terminals must be active s
  
 **Page loads but styles look broken**\
 The browser may be serving a cached version of `styles.css`. Hard refresh with `Cmd+Shift+R` (Mac) or `Ctrl+Shift+R` (Windows). If deploying to GitHub Pages, note that it can take a few minutes for updated files to propagate after a push.
- 

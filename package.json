@@ -3,14 +3,17 @@
   "private": true,
   "scripts": {
     "lint:html": "htmlhint src/index.html src/upperbodyscan.html src/lowerbodyscan.html",
-    "test:body-map": "node --test tests/*.test.*",
+    "test:body-map": "npm run build:bigcommerce && node --test tests/*.test.*",
     "test:browser": "node tests/body-area-browser.cjs",
     "test:intake": "node tests/intake-submission-browser.cjs",
-    "report:muscle-areas": "node scripts/report-muscle-areas.mjs"
+    "report:muscle-areas": "node scripts/report-muscle-areas.mjs",
+    "build:bigcommerce": "node scripts/build-bigcommerce.mjs",
+    "demo:bigcommerce": "npm run build:bigcommerce && node scripts/serve-bigcommerce-demo.mjs"
   },
   "devDependencies": {
     "htmlhint": "^1.9.0",
     "jsdom": "^29.1.1",
-    "playwright": "^1.63.0"
+    "playwright": "^1.63.0",
+    "esbuild": "^0.28.1"
   }
 }
