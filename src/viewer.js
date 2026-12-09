@@ -13,6 +13,7 @@ import { bodyMapStore } from "./body-map-store.mjs";
 import { easeInOutQuad, getAnimationProgress } from "./animation-timing.mjs";
 import { renderCommonIssues } from "./possible-issues.mjs?v=5";
 import { filterMuscleRecordsBySide, matchesSelectedSide } from "./body-side-filter.mjs";
+import { MODEL_URL } from "./app-config.mjs";
 
 const scene = new THREE.Scene()
 
@@ -172,7 +173,7 @@ const DEFAULT_MUSCLE = { color: 0xc03828, roughness: 0.62, metalness: 0.05 }
 
 const loader = new GLTFLoader()
 loader.load(
-  "assets/human-body2.glb",
+  MODEL_URL,
   (gltf) => {
     scene.add(gltf.scene)
     const catalogEntries = []
@@ -211,7 +212,8 @@ loader.load(
 
     muscleCatalog.push(...buildMuscleCatalog(catalogEntries))
     muscleCatalog.forEach(record => meshSide.set(record.mesh.uuid, record.side))
-    bodyAreaMuscles = mapMusclesToAreas(muscleCatalog).byArea
+    // The mapping audit reports unmapped names separately; they are expected at runtime.
+    bodyAreaMuscles = mapMusclesToAreas(muscleCatalog, { warn: () => {} }).byArea
     const muscleOptions = buildMuscleOptions(bodyAreaMuscles)
     muscleRecordsById = muscleOptions.recordsById
     areaSearchIndex = buildAreaMuscleSearchIndex(muscleOptions.optionsByArea, bodyAreaMuscles)

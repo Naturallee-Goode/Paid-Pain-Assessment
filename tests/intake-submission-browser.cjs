@@ -45,6 +45,12 @@ async function main() {
         contentType: 'text/javascript',
         body: 'window.emailjs={init(){},send:async(_service,_template,params)=>{window.__sentEmail=params;return {status:200}}}',
       }))
+      await page.route('**/app-config.mjs', route => route.fulfill({
+        contentType: 'text/javascript',
+        body: `export const EMAILJS_CONFIG = { publicKey: 'demo-public-key', serviceId: 'demo-service-id', templateId: 'demo-template-id' };
+export const CALENDLY_URLS = { 'quick-check': 'https://example.test/15min', 'movement-relief': 'https://example.test/30min', 'full-assessment': 'https://example.test/60min' };
+export const MODEL_URL = 'assets/human-body2.glb';`,
+      }))
       await page.route('**/*.glb', route => scenario.modelFailed
         ? route.abort()
         : route.fulfill({ body: model, contentType: 'model/gltf-binary' }))
