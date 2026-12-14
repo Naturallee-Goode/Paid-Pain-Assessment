@@ -1,32 +1,12 @@
 import { bodyMapStore } from './body-map-store.mjs';
 import { buildEmailParams, getBodyMapSubmission } from './form-submission.mjs';
+import { EMAILJS_CONFIG, CALENDLY_URLS } from './app-config.mjs';
 
 /**
  * Pain Assessment Intake Form - JavaScript
  * Refactored to avoid long-term storage of form data.
  * Data is collected only at submission time and sent via EmailJS.
  */
-
-// ==============================================================================
-// EMAILJS CONFIGURATION
-// ==============================================================================
-// Replace these with your actual EmailJS credentials from emailjs.com
-const EMAILJS_CONFIG = {
-    publicKey: 'PqbFgpGuvDKxMFWQo',
-    serviceId: 'service_dohl2js',
-    templateId: 'template_w73hj3v'
-};
-
-// ==============================================================================
-// CALENDLY CONFIGURATION
-// ==============================================================================
-// Replace these with your actual Calendly links
-
-const CALENDLY_URLS = {
-    'quick-check': 'https://calendly.com/griffen-bon/quick-pain-check',
-    'movement-relief': 'https://calendly.com/griffen-bon/movement-and-relief-session',
-    'full-assessment': 'https://calendly.com/griffen-bon/full-wellness-assessment'
-};
 
 // ==============================================================================
 // FORM VALIDATION RULES
@@ -296,6 +276,16 @@ async function handleFormSubmit(event) {
         return;
     }
 
+    if (
+        !EMAILJS_CONFIG.publicKey ||
+        !EMAILJS_CONFIG.serviceId ||
+        !EMAILJS_CONFIG.templateId ||
+        Object.values(EMAILJS_CONFIG).some(value => value.startsWith('REPLACE_WITH_'))
+    ) {
+        showAlert('Submission is unavailable until the email settings are configured.', 'error');
+        return;
+    }
+
     const data = collectFormData();
 
     data.submitted_at = new Date().toISOString();
@@ -307,14 +297,6 @@ async function handleFormSubmit(event) {
     try {
         if (!window.emailjs) {
             throw new Error('EmailJS library is not loaded.');
-        }
-
-        if (
-            !EMAILJS_CONFIG.publicKey ||
-            !EMAILJS_CONFIG.serviceId ||
-            !EMAILJS_CONFIG.templateId
-        ) {
-            throw new Error('EmailJS configuration is incomplete.');
         }
 
         window.emailjs.init(EMAILJS_CONFIG.publicKey);
@@ -346,8 +328,7 @@ async function handleFormSubmit(event) {
         /* if (form) {
             form.reset();
         } */
-    } catch (error) {
-        console.error('Form submission error:', error);
+    } catch {
         showAlert(
             'An error occurred while submitting the form. Please try again.',
             'error'
@@ -443,8 +424,9 @@ function getPainLevelEmoji(painLevel) {
 
 function initializeCalendly(consultationPreference) {
     const CALENDLY_URL = CALENDLY_URLS[consultationPreference];
-    if (!CALENDLY_URL) {
-        console.error('Unknown Calendly meeting type:', type);
+    if (!CALENDLY_URL || CALENDLY_URL.startsWith('REPLACE_WITH_')) {
+        const container = document.getElementById('calendlyContainer');
+        if (container) container.textContent = 'Scheduling link is not configured yet. Please contact us to book.';
         return;
     }
 

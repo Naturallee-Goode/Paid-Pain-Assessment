@@ -11,8 +11,9 @@ import { buildMuscleOptions, createMuscleId } from "./muscle-options.mjs";
 import { buildAreaMuscleSearchIndex, findAreaMuscles } from "./area-muscle-search.mjs";
 import { bodyMapStore } from "./body-map-store.mjs";
 import { easeInOutQuad, getAnimationProgress } from "./animation-timing.mjs";
-import { getPossibleMuscleDiagnoses } from "./muscle-diagnoses.mjs";
+import { renderCommonIssues } from "./possible-issues.mjs?v=5";
 import { filterMuscleRecordsBySide, matchesSelectedSide } from "./body-side-filter.mjs";
+import { MODEL_URL } from "./app-config.mjs";
 
 const scene = new THREE.Scene()
 
@@ -23,6 +24,7 @@ const getContainerHeight = () => Math.max(1, viewerContainer.clientHeight || vie
 
 const camera = new THREE.PerspectiveCamera(75, getContainerWidth() / getContainerHeight(), 0.1, 1000)
 const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true})
+renderer.localClippingEnabled = true
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
 renderer.setSize(getContainerWidth(), getContainerHeight())
 renderer.domElement.style.display = "block"
@@ -171,7 +173,7 @@ const DEFAULT_MUSCLE = { color: 0xc03828, roughness: 0.62, metalness: 0.05 }
 
 const loader = new GLTFLoader()
 loader.load(
-  "assets/human-body2.glb",
+  MODEL_URL,
   (gltf) => {
     scene.add(gltf.scene)
     const catalogEntries = []
@@ -210,7 +212,8 @@ loader.load(
 
     muscleCatalog.push(...buildMuscleCatalog(catalogEntries))
     muscleCatalog.forEach(record => meshSide.set(record.mesh.uuid, record.side))
-    bodyAreaMuscles = mapMusclesToAreas(muscleCatalog).byArea
+    // The mapping audit reports unmapped names separately; they are expected at runtime.
+    bodyAreaMuscles = mapMusclesToAreas(muscleCatalog, { warn: () => {} }).byArea
     const muscleOptions = buildMuscleOptions(bodyAreaMuscles)
     muscleRecordsById = muscleOptions.recordsById
     areaSearchIndex = buildAreaMuscleSearchIndex(muscleOptions.optionsByArea, bodyAreaMuscles)
@@ -240,6 +243,33 @@ const highlightMat = new THREE.MeshPhysicalMaterial({
   color: 0xff9900, emissive: 0xff6600, emissiveIntensity: 0.4,
   roughness: 0.4, metalness: 0.1, depthTest: false, depthWrite: false, transparent: true, opacity: 0.95
 })
+
+const areaHighlightMaterials = new Map()
+function getAreaHighlightMaterial(area, box) {
+  // These reviewed regions have reported whole-mesh spill. Keep other area
+  // highlights unchanged while their boundaries are reviewed separately.
+  if (!['neck', 'shoulder', 'forearm'].includes(area.id)) return highlightMat
+  const side = area.x[0] > 0 && box.getCenter(new THREE.Vector3()).x < 0 ? -1 : 1
+  const key = `${area.id}:${side}`
+  if (areaHighlightMaterials.has(key)) return areaHighlightMaterials.get(key)
+  const planes = [
+    new THREE.Plane(new THREE.Vector3(0, 1, 0), -area.y[0]),
+    new THREE.Plane(new THREE.Vector3(0, -1, 0), area.y[1]),
+  ]
+  if (area.x[0] > 0) {
+    planes.push(new THREE.Plane(new THREE.Vector3(side, 0, 0), -area.x[0]))
+    planes.push(new THREE.Plane(new THREE.Vector3(-side, 0, 0), area.x[1]))
+  } else {
+    planes.push(new THREE.Plane(new THREE.Vector3(1, 0, 0), area.x[1]))
+    planes.push(new THREE.Plane(new THREE.Vector3(-1, 0, 0), area.x[1]))
+  }
+  if (area.front) planes.push(new THREE.Plane(new THREE.Vector3(0, 0, 1), 0))
+  if (area.back) planes.push(new THREE.Plane(new THREE.Vector3(0, 0, -1), 0))
+  const material = highlightMat.clone()
+  material.clippingPlanes = planes
+  areaHighlightMaterials.set(key, material)
+  return material
+}
 
 const areaHighlights = new Map()
 function restoreAreaHighlights() {
@@ -300,7 +330,7 @@ function focusBodyArea(id) {
     highlightedMeshes.add(mesh)
     const box = new THREE.Box3().setFromObject(mesh)
     areaHighlights.set(mesh, { material: mesh.material, renderOrder: mesh.renderOrder })
-    mesh.material = highlightMat
+    mesh.material = getAreaHighlightMaterial(area, box)
     mesh.renderOrder = 999
     bounds.union(box)
   }
@@ -586,7 +616,6 @@ function updateInfoPanel(mesh, matName, selectedArea = null) {
 
   const supportedArea = selectedArea ?? resolveAreaForMesh(mesh, bodyMapStore.getState().areaId, center)
   const area = supportedArea?.id ?? 'unknown'
-  const areaLabel = supportedArea?.label ?? 'selected'
 
   console.log("Selected mesh:", mesh.name)
   console.log("Material:", matName)
@@ -596,20 +625,7 @@ function updateInfoPanel(mesh, matName, selectedArea = null) {
   document.getElementById("partTitle").textContent = displayName
 
   const descEl = document.getElementById("partDescription")
-  const diagnoses = getPossibleMuscleDiagnoses(supportedArea?.id)
-  const intro = document.createElement('p')
-  intro.textContent = `Possible diagnoses associated with this muscle in the ${areaLabel.toLowerCase()} area:`
-  const list = document.createElement('ul')
-  list.className = 'muscle-diagnosis-list'
-  diagnoses.forEach((diagnosis) => {
-    const item = document.createElement('li')
-    item.textContent = diagnosis
-    list.appendChild(item)
-  })
-  const disclaimer = document.createElement('p')
-  disclaimer.className = 'muscle-diagnosis-disclaimer'
-  disclaimer.textContent = 'Educational information only. These possibilities are not a medical diagnosis.'
-  descEl.replaceChildren(intro, list, disclaimer)
+  renderCommonIssues(descEl, supportedArea?.id)
 
 }
 

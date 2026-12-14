@@ -71,7 +71,7 @@ async function test2() {
         await driver.findElement(By.id('phone')).sendKeys('5555555555');
         await driver.findElement(By.css("input[name='painDuration'][value='today']")).click();
         await driver.findElement(By.css("input[name='wellnessGoal'][value='reducing-pain']")).click();
-        await driver.findElement(By.css("input[name='consultationPreference'][value='quick-check']")).click();
+        await driver.findElement(By.css("input[name='consultationPreference'][value='movement-relief']")).click();
 
         // Submit without checking the disclaimer
         await driver.findElement(By.css("button[type='submit']")).click();

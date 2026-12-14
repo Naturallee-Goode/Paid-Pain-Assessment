@@ -1,4 +1,7 @@
 # Deployment Documentation - Paid Pain Assessment by Griffen Bon
+# Legacy multi-file deployment notes
+
+For the current single-file BigCommerce handoff, use [BigCommerce.md](BigCommerce.md). The instructions below describe the older static-host layout and do not build the pasteable page.
 
 ## Project Overview
 
@@ -139,7 +142,6 @@ Use this checklist when setting up a new deployment:
 - [ ] `script.js` updated with real `publicKey`, `serviceId`, `templateId`
 
 ---
- 
 ## Troubleshooting
  
 **3D body map shows a black screen or never finishes loading**\
