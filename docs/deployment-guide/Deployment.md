@@ -1,4 +1,4 @@
-# Deployment Documentation - Paid Pain Assessment by Noah Bradley
+# Deployment Documentation - Paid Pain Assessment by Griffen Bon
 
 ## Project Overview
 
