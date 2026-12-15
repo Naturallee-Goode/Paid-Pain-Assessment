@@ -1,5 +1,7 @@
 # Pain Assessment test plan
 
+Written by: Girwan Dhakal
+
 Check that clients can complete the intake, describe pain on the body map, and reach the right booking page. Use synthetic data for every submission.
 
 ## Setup and automated checks

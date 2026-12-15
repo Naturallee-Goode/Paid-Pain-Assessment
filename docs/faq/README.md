@@ -1,5 +1,7 @@
 # Project Handoff FAQ
 
+Written by: Girwan Dhakal
+
 ## What does the form do?
 
 It collects contact details, pain information, wellness goals, and a consultation preference. Clients can mark the affected area on the body map. After submission, they see a summary and a booking calendar.
